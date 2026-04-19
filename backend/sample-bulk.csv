@@ -1,0 +1,5 @@
+lat,lng,type,description,image
+28.61,77.23,OSINT,Test location,image.jpg
+28.62,77.24,HUMINT,Human source report,
+28.63,77.25,IMINT,Satellite snapshot ref,
+

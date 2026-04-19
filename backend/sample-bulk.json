@@ -1,0 +1,17 @@
+[
+  {
+    "lat": 28.61,
+    "lng": 77.23,
+    "type": "OSINT",
+    "description": "Test",
+    "image": ""
+  },
+  {
+    "lat": 28.62,
+    "lng": 77.24,
+    "type": "HUMINT",
+    "description": "Source note",
+    "image": ""
+  }
+]
+
