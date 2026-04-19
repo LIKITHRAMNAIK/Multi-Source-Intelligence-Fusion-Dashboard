@@ -4,6 +4,8 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "./App.css";
 import { getTypeColor, markerIconForType } from "./leafletIcons";
 
+const API_BASE = "https://multi-source-intelligence-fusion-oi5k.onrender.com";
+
 function Modal({ open, title, onClose, children }) {
   if (!open) return null;
   return (
@@ -50,7 +52,7 @@ function App() {
     try {
       setFetchError("");
       setLoading(true);
-      const res = await axios.get("/data");
+      const res = await axios.get(`${API_BASE}/data`);
       setPoints(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setFetchError(err?.response?.data?.error || err?.message || "Failed to load data");
@@ -82,7 +84,7 @@ function App() {
 
     try {
       setUploading(true);
-      await axios.post("/upload", form, {
+      await axios.post(`${API_BASE}/upload`, form, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setDescription("");
@@ -110,7 +112,7 @@ function App() {
 
     try {
       setBulkUploading(true);
-      const res = await axios.post("/upload-bulk", form, {
+      const res = await axios.post(`${API_BASE}/upload-bulk`, form, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       const count = res?.data?.count;
@@ -274,7 +276,7 @@ function App() {
                       {p.image ? (
                         <img
                           className="thumbImg"
-                          src={`/uploads/${p.image}`}
+                          src={`${API_BASE}/uploads/${p.image}`}
                           alt={`${p.type} thumbnail`}
                           loading="lazy"
                         />
@@ -318,7 +320,7 @@ function App() {
             {selectedPoint.image ? (
               <img
                 className="modalImg"
-                src={`/uploads/${selectedPoint.image}`}
+                src={`${API_BASE}/uploads/${selectedPoint.image}`}
                 alt={selectedPoint.type}
               />
             ) : (
